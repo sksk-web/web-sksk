@@ -40,8 +40,10 @@ Isi siaran dalam Markdown.
 
 Halaman `/tag/<nama-tag>/` dijana secara automatik semasa build.
 
-## Tetapan Cloudflare Pages
+## Tetapan Cloudflare (Workers dengan static assets)
 
 - Build command: `npm run build`
-- Build output directory: `out`
+- Deploy command: `npx wrangler deploy`
+- Non-production branch deploy command: `npx wrangler versions upload`
+- Tetapan laman dalam `wrangler.jsonc` (folder `out/`, halaman 404, header daripada `public/_headers`)
 - Versi Node: 22 (fail `.node-version`)
