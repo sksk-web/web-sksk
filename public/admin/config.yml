@@ -22,14 +22,14 @@ media_folder: public/images/uploads
 public_folder: /images/uploads
 
 # Gambar diproses dalam pelayar sebelum dimuat naik:
-# tukar ke WebP, lebar maksimum 1600 px, dan buang metadata (termasuk lokasi GPS).
+# tukar ke WebP, lebar maksimum 1200 px, kualiti 75, dan buang metadata (termasuk lokasi GPS).
 media_processing:
   enabled: true
   format:
     enabled: true
     default: webp
-  quality: 80
-  width: 1600
+  quality: 75
+  width: 1200
   strip_metadata: true
 
 site_url: https://sksk.kuri-kenanga.workers.dev
