@@ -25,3 +25,4 @@ Thumbs.db
 
 # Fail Decap CMS disalin semasa build (scripts/salin-decap.mjs)
 public/admin/*.js
+public/admin/*.wasm

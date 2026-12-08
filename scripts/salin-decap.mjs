@@ -8,7 +8,8 @@ const DESTINASI = path.resolve("public/admin");
 
 let bil = 0;
 for (const f of fs.readdirSync(SUMBER)) {
-  if (f === "decap-cms.js" || /^\d+\.decap-cms\.js$/.test(f)) {
+  // .wasm diperlukan untuk pemprosesan gambar (tukar ke WebP) dalam pelayar
+  if (f === "decap-cms.js" || /^\d+\.decap-cms\.js$/.test(f) || f.endsWith(".wasm")) {
     fs.copyFileSync(path.join(SUMBER, f), path.join(DESTINASI, f));
     bil++;
   }
