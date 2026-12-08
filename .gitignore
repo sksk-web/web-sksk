@@ -1,0 +1,24 @@
+# Kebergantungan
+node_modules/
+
+# Hasil build Next.js
+.next/
+out/
+
+# Rahsia: JANGAN commit
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+
+# Cloudflare Wrangler
+.wrangler/
+
+# Sistem dan editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
