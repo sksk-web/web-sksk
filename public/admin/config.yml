@@ -17,7 +17,7 @@ publish_mode: editorial_workflow
 
 locale: en   # Decap belum ada terjemahan Bahasa Melayu; label medan di bawah dalam BM
 
-# Gambar kecil sahaja (maksimum 5 setiap siaran). Untuk album penuh, gunakan pautan Google Photos.
+# Gambar kecil sahaja (maksimum 3 setiap siaran). Untuk album penuh, gunakan pautan Google Photos.
 media_folder: public/images/uploads
 public_folder: /images/uploads
 
@@ -54,11 +54,11 @@ collections:
         hint: "Pilih sekurang-kurangnya satu. Tag pengurusan, kurikulum, hem, kokurikulum dan pibg juga memaparkan siaran di halaman unit itu."
         options: [pengumuman, pengurusan, kurikulum, hem, kokurikulum, pibg, sukan, komuniti]
       - { label: Penulis atau unit, name: author, widget: string, hint: "Contoh: Unit Sukan. Jangan tulis nombor telefon atau maklumat peribadi." }
-      - label: Gambar (maksimum 5)
+      - label: Gambar (maksimum 3)
         name: gallery
         widget: list
         required: false
-        max: 5
+        max: 3
         collapsed: false
         label_singular: gambar
         hint: "Hanya gambar yang ada kebenaran ibu bapa. Jangan letak nama atau kelas murid pada gambar. Gambar lain, kongsi melalui Pautan album."

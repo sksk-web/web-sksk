@@ -21,7 +21,7 @@ Dokumen ringkasan perancangan. Baca ini sebelum membuat sebarang perubahan.
 | Log masuk admin | Akaun GitHub, dengan akses Write sahaja |
 | Aliran penerbitan | `editorial_workflow`: setiap siaran jadi Pull Request sebelum terbit |
 | Dokumen | Pautan Google Drive, kebenaran "Anyone with the link: Viewer" |
-| Gambar | Maksimum 5 gambar setiap siaran (`gallery`), ditukar ke WebP 1600 px tanpa metadata oleh Decap. Selebihnya melalui pautan album Google Photos |
+| Gambar | Maksimum 3 gambar setiap siaran (`gallery`), ditukar ke WebP 1600 px tanpa metadata oleh Decap. Selebihnya melalui pautan album Google Photos |
 | Storan gambar alternatif | Cloudflare R2, hanya jika gambar bertambah banyak |
 | Auth proxy | `worker/index.js` dalam Worker `sksk` yang sama (laluan `/api/auth`, `/api/callback`) |
 | Cara tag dipaparkan | Dijana semasa build daripada field `tags` dalam setiap siaran |
@@ -59,7 +59,7 @@ tags: [string]       # contoh: sukan, akademik, pengumuman
 author: string       # nama penulis
 image: string        # pilihan, pautan album Google Photos
 video: string        # pilihan, pautan YouTube (dimainkan dari youtube-nocookie.com)
-gallery:             # pilihan, maksimum 5
+gallery:             # pilihan, maksimum 3
   - src: string      #   /images/uploads/....webp
     alt: string      #   keterangan, tanpa nama murid
 ```
