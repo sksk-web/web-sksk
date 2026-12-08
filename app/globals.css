@@ -123,3 +123,45 @@ h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
 .kaki nav { display: flex; gap: 1.5rem; }
 .kaki a { text-decoration: none; }
 .huruf-awal { text-transform: capitalize; }
+
+/* Seksyen */
+.seksyen { margin-top: 4rem; }
+.seksyen-kepala { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.pautan-kecil { font-size: .9375rem; text-decoration: none; color: var(--kelabu); }
+.pendahuluan { font-size: 1.25rem; color: var(--kelabu); margin: 0; }
+
+/* Kad berita: grid di komputer, slaid leret di telefon (tanpa JavaScript) */
+.grid-kad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.kad-utama { grid-column: span 2; grid-row: span 2; }
+.kad { background: var(--permukaan); border-radius: 1rem; overflow: hidden; }
+.kad-pautan { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
+.kad-pautan:hover { color: inherit; }
+.kad-pautan:hover h3 { color: var(--aksen); }
+.kad-gambar { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: var(--garis); }
+.kad-utama .kad-gambar { aspect-ratio: auto; flex: 1; min-height: 16rem; }
+.kad-tanpa-gambar { display: flex; align-items: flex-end; padding: 1.25rem; background: var(--aksen); color: #fff; }
+.kad-tanpa-gambar span { font-family: var(--serif); font-size: 1.5rem; opacity: .9; }
+.kad-tanpa-gambar span::first-letter { text-transform: uppercase; }
+.kad-isi { padding: 1.25rem 1.5rem 1.5rem; }
+.kad-isi time { color: var(--kelabu); font-size: .875rem; }
+.kad-isi h3 { margin: .35rem 0 .5rem; font-size: 1.3rem; }
+.kad-utama .kad-isi h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+.kad-isi p {
+  margin: 0; color: var(--kelabu); font-size: .9375rem;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+@media (max-width: 56rem) { .grid-kad { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 40rem) {
+  .grid-kad {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1rem;
+    margin-inline: -1.5rem; padding: 0 1.5rem 1rem; scroll-padding-inline: 1.5rem;
+  }
+  .kad, .kad-utama { flex: 0 0 85%; scroll-snap-align: start; }
+  .kad-utama .kad-gambar { aspect-ratio: 16 / 10; min-height: 0; flex: none; }
+  .kepala nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: .25rem; gap: 1.25rem; }
+  .kepala nav a { white-space: nowrap; }
+}
+
+/* Video YouTube 16:9 */
+.video { margin: 2.5rem 0; aspect-ratio: 16 / 9; border-radius: .75rem; overflow: hidden; background: var(--permukaan); }
+.video iframe { width: 100%; height: 100%; border: 0; display: block; }

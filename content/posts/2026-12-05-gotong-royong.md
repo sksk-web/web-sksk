@@ -1,7 +1,7 @@
 ---
 title: "Program Gotong-Royong Perdana"
 date: 2026-12-05T10:00:00+08:00
-tags: [komuniti]
+tags: [pibg, komuniti]
 author: "PIBG"
 image: "https://photos.google.com/"
 ---

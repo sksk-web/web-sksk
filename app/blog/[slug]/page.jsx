@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { semuaSiaran, siaranMengikutSlug, formatTarikh } from "@/lib/posts";
 import { SenaraiTag } from "../../KadSiaran";
+import VideoYoutube from "../../VideoYoutube";
 
 export const dynamicParams = false;
 
@@ -32,6 +33,7 @@ export default async function Siaran({ params }) {
       </header>
       {/* HTML ini sudah ditapis oleh sanitize-html dalam lib/posts.js */}
       <div className="isi" dangerouslySetInnerHTML={{ __html: s.html }} />
+      <VideoYoutube id={s.video} tajuk={s.title} />
       {s.gallery.length > 0 && (
         <div className="galeri">
           {s.gallery.map((g) => (

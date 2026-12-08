@@ -34,6 +34,8 @@ Dokumen ringkasan perancangan. Baca ini sebelum membuat sebarang perubahan.
 /blog              senarai siaran
 /blog/[slug]       paparan satu siaran
 /tag/[slug]        siaran mengikut tag
+/[unit]            pengurusan, kurikulum, hem, kokurikulum, pibg (lib/unit.js)
+/[unit]/[sub]      subhalaman unit (content/halaman/<unit>-<slug>.md)
 /admin             panel Decap CMS
 ```
 
@@ -56,6 +58,7 @@ date: datetime       # tarikh terbit
 tags: [string]       # contoh: sukan, akademik, pengumuman
 author: string       # nama penulis
 image: string        # pilihan, pautan album Google Photos
+video: string        # pilihan, pautan YouTube (dimainkan dari youtube-nocookie.com)
 gallery:             # pilihan, maksimum 5
   - src: string      #   /images/uploads/....webp
     alt: string      #   keterangan, tanpa nama murid

@@ -51,8 +51,8 @@ collections:
         widget: select
         multiple: true
         min: 1
-        hint: "Pilih sekurang-kurangnya satu. Siaran akan muncul di halaman /tag/<tag>/"
-        options: [pengumuman, akademik, sukan, kokurikulum, komuniti, pibg]
+        hint: "Pilih sekurang-kurangnya satu. Tag pengurusan, kurikulum, hem, kokurikulum dan pibg juga memaparkan siaran di halaman unit itu."
+        options: [pengumuman, pengurusan, kurikulum, hem, kokurikulum, pibg, sukan, komuniti]
       - { label: Penulis atau unit, name: author, widget: string, hint: "Contoh: Unit Sukan. Jangan tulis nombor telefon atau maklumat peribadi." }
       - label: Gambar (maksimum 5)
         name: gallery
@@ -65,5 +65,64 @@ collections:
         fields:
           - { label: Gambar, name: src, widget: image, choose_url: false }
           - { label: Keterangan gambar, name: alt, widget: string, hint: "Contoh: Murid berlari di padang. Jangan tulis nama murid." }
+      - { label: Video YouTube (pilihan), name: video, widget: string, required: false, hint: "Tampal pautan YouTube, contoh https://youtu.be/xxxx. Muat naik video ke saluran YouTube sekolah dahulu (Unlisted pun boleh). Pastikan ada kebenaran ibu bapa untuk murid dalam video." }
       - { label: Pautan album (pilihan), name: image, widget: string, required: false, hint: "Pautan album Google Photos. Pastikan ada kebenaran ibu bapa untuk gambar murid." }
       - { label: Isi siaran, name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote], editor_components: [] }
+
+  # Subhalaman di bawah setiap unit, contohnya /kurikulum/takwim-pentaksiran/
+  - name: halaman
+    label: Subhalaman unit
+    label_singular: Subhalaman
+    folder: content/halaman
+    create: true
+    slug: "{{fields.unit}}-{{slug}}"
+    summary: "{{unit}} / {{title}}"
+    sortable_fields: ["unit", "susunan", "title"]
+    fields:
+      - { label: Tajuk, name: title, widget: string }
+      - { label: Unit, name: unit, widget: select, options: [{ label: Pengurusan, value: pengurusan }, { label: Kurikulum, value: kurikulum }, { label: HEM, value: hem }, { label: Kokurikulum, value: kokurikulum }, { label: PIBG, value: pibg }], hint: "Alamat halaman: /<unit>/<tajuk>/. Unit tidak boleh ditukar selepas terbit (alamat akan berubah)." }
+      - { label: Ringkasan, name: ringkasan, widget: string, required: false, hint: "Satu ayat pendek, dipaparkan di halaman unit." }
+      - { label: Video YouTube (pilihan), name: video, widget: string, required: false, hint: "Tampal pautan YouTube, contoh https://youtu.be/xxxx. Muat naik video ke saluran YouTube sekolah dahulu (Unlisted pun boleh). Pastikan ada kebenaran ibu bapa untuk murid dalam video." }
+      - { label: Susunan, name: susunan, widget: number, value_type: int, default: 10, hint: "Nombor kecil dipaparkan dahulu." }
+      - { label: Isi, name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote], editor_components: [], hint: "Dokumen: letak pautan Google Drive. Jangan masukkan maklumat peribadi." }
+
+  # Teks pengenalan setiap unit (halaman /pengurusan/, /kurikulum/ dan seterusnya)
+  - name: unit
+    label: Pengenalan unit
+    editor: { preview: false }
+    files:
+      - label: Pengurusan
+        name: pengurusan
+        file: content/unit/pengurusan.md
+        fields:
+          - { label: Tajuk, name: title, widget: string }
+          - { label: Ringkasan, name: ringkasan, widget: string, required: false }
+          - { label: Pengenalan, name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote], editor_components: [] }
+      - label: Kurikulum
+        name: kurikulum
+        file: content/unit/kurikulum.md
+        fields:
+          - { label: Tajuk, name: title, widget: string }
+          - { label: Ringkasan, name: ringkasan, widget: string, required: false }
+          - { label: Pengenalan, name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote], editor_components: [] }
+      - label: HEM
+        name: hem
+        file: content/unit/hem.md
+        fields:
+          - { label: Tajuk, name: title, widget: string }
+          - { label: Ringkasan, name: ringkasan, widget: string, required: false }
+          - { label: Pengenalan, name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote], editor_components: [] }
+      - label: Kokurikulum
+        name: kokurikulum
+        file: content/unit/kokurikulum.md
+        fields:
+          - { label: Tajuk, name: title, widget: string }
+          - { label: Ringkasan, name: ringkasan, widget: string, required: false }
+          - { label: Pengenalan, name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote], editor_components: [] }
+      - label: PIBG
+        name: pibg
+        file: content/unit/pibg.md
+        fields:
+          - { label: Tajuk, name: title, widget: string }
+          - { label: Ringkasan, name: ringkasan, widget: string, required: false }
+          - { label: Pengenalan, name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote], editor_components: [] }
