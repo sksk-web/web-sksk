@@ -1,0 +1,15 @@
+# Header keselamatan Cloudflare Pages.
+# Laman ini tidak memuatkan sebarang JavaScript (lihat scripts/buang-js.mjs),
+# jadi CSP boleh dikunci dengan ketat.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# Fail aset Next.js tidak berubah selepas build
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
