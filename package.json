@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/buang-js.mjs",
-    "start": "npx serve out"
+    "start": "npx serve out",
+    "prebuild": "node scripts/salin-decap.mjs",
+    "predev": "node scripts/salin-decap.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -19,6 +21,7 @@
     "sanitize-html": "2.18.2"
   },
   "devDependencies": {
+    "decap-cms": "3.19.0",
     "wrangler": "4.171.1"
   }
 }
