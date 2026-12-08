@@ -8,13 +8,18 @@ export default function LamanUtama() {
   return (
     <>
       <section className="wira">
-        <h1>{site.nama}</h1>
-        <p>{site.slogan}.</p>
+        <p className="label">{site.nama}</p>
+        <h1>{site.slogan}.</h1>
+        <p>Berita, pengumuman dan aktiviti terkini sekolah, di satu tempat.</p>
       </section>
-      <h2>Berita terkini</h2>
-      {terkini.length === 0 && <p>Belum ada siaran.</p>}
-      {terkini.map((s) => <KadSiaran key={s.slug} siaran={s} />)}
-      <p><Link href="/blog/">Lihat semua berita →</Link></p>
+      <section aria-labelledby="tajuk-terkini">
+        <h2 className="label" id="tajuk-terkini">Berita terkini</h2>
+        {terkini.length === 0 && <p>Belum ada siaran.</p>}
+        <div className="senarai">
+          {terkini.map((s) => <KadSiaran key={s.slug} siaran={s} tahap={3} />)}
+        </div>
+        <Link className="pautan-lagi" href="/blog/">Lihat semua berita →</Link>
+      </section>
     </>
   );
 }

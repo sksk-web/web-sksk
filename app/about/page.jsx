@@ -4,8 +4,11 @@ export const metadata = { title: "Tentang Kami" };
 
 export default function Tentang() {
   return (
-    <>
-      <h1>Tentang Kami</h1>
+    <div className="sempit prosa">
+      <section className="siaran-kepala">
+        <p className="label">Tentang Kami</p>
+        <h1>Mengenali sekolah kami</h1>
+      </section>
       {/* KANDUNGAN SEMENTARA: gantikan dengan teks sebenar daripada pihak sekolah. */}
       <p>
         {site.nama} ialah sekolah rendah yang komited untuk memberikan pendidikan
@@ -16,6 +19,6 @@ export default function Tentang() {
       <p>(Teks visi sekolah akan dimasukkan.)</p>
       <h2>Misi</h2>
       <p>(Teks misi sekolah akan dimasukkan.)</p>
-    </>
+    </div>
   );
 }

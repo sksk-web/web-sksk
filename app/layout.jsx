@@ -17,7 +17,6 @@ export default function RootLayout({ children }) {
           <div className="bekas">
             <Link href="/" className="logo">{site.nama}</Link>
             <nav aria-label="Menu utama">
-              <Link href="/">Utama</Link>
               <Link href="/blog/">Berita</Link>
               <Link href="/tag/">Kategori</Link>
               <Link href="/about/">Tentang Kami</Link>
@@ -27,7 +26,14 @@ export default function RootLayout({ children }) {
         </header>
         <main id="kandungan" className="bekas">{children}</main>
         <footer className="kaki">
-          <div className="bekas">© {tahun} {site.nama}</div>
+          <div className="bekas">
+            <span>© {tahun} {site.nama}</span>
+            <nav aria-label="Pautan kaki">
+              <Link href="/blog/">Berita</Link>
+              <Link href="/about/">Tentang Kami</Link>
+              <Link href="/contact/">Hubungi</Link>
+            </nav>
+          </div>
         </footer>
       </body>
     </html>
