@@ -5,6 +5,13 @@
   "name": "sksk",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  // Client ID GitHub OAuth App bukan rahsia (ia muncul dalam URL log masuk), jadi disimpan di sini
+  // supaya tidak hilang setiap kali deploy. GITHUB_CLIENT_SECRET kekal sebagai Secret di Cloudflare.
+  "vars": {
+    "GITHUB_CLIENT_ID": "Ov23liyWzrVxxDbtND2T"
+  },
+  // Jangan padam pembolehubah yang ditambah melalui dashboard semasa deploy
+  "keep_vars": true,
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
