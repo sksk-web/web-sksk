@@ -36,7 +36,9 @@ for (const fail of failHtml(OUT)) {
 
 // Fail .txt (data RSC) tidak diperlukan tanpa JavaScript
 for (const f of fs.readdirSync(OUT, { recursive: true })) {
-  if (String(f).endsWith(".txt") && !String(f).startsWith("admin")) {
+  const nama = path.basename(String(f));
+  // Hanya fail data RSC Next.js (index.txt, __next.*.txt); fail lain seperti robots.txt dikekalkan
+  if ((nama === "index.txt" || nama.startsWith("__next")) && nama.endsWith(".txt") && !String(f).startsWith("admin")) {
     fs.rmSync(path.join(OUT, String(f)));
   }
 }
