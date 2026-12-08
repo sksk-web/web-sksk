@@ -1,0 +1,24 @@
+{
+  "name": "web-sksk",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/buang-js.mjs",
+    "start": "npx serve out"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "gray-matter": "4.0.3",
+    "marked": "18.4.1",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanitize-html": "2.18.2"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.1"
+  }
+}

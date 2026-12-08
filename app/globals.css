@@ -1,0 +1,37 @@
+:root {
+  --biru: #1d4e89;
+  --biru-muda: #e8f0fa;
+  --teks: #1f2933;
+  --kelabu: #5f6b7a;
+  --garis: #d9e2ec;
+  --lebar: 60rem;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--teks);
+  line-height: 1.6;
+  background: #fff;
+}
+a { color: var(--biru); }
+.bekas { max-width: var(--lebar); margin: 0 auto; padding: 0 1rem; }
+.langkau { position: absolute; left: -999px; }
+.langkau:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem; z-index: 10; }
+.kepala { background: var(--biru); color: #fff; }
+.kepala .bekas { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; justify-content: space-between; padding-block: 1rem; }
+.kepala a { color: #fff; text-decoration: none; }
+.kepala a:hover, .kepala a:focus { text-decoration: underline; }
+.logo { font-weight: 700; font-size: 1.15rem; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+main { padding-block: 2rem 3rem; min-height: 60vh; }
+h1 { line-height: 1.25; }
+.meta { color: var(--kelabu); font-size: .9rem; margin: 0 0 .5rem; }
+.kad { border-bottom: 1px solid var(--garis); padding-block: 1rem; }
+.kad h2 { margin: 0 0 .25rem; font-size: 1.25rem; }
+.tag { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.tag a { background: var(--biru-muda); padding: .15rem .6rem; border-radius: 999px; font-size: .85rem; text-decoration: none; }
+.wira { background: var(--biru-muda); border-radius: .75rem; padding: 1.5rem; margin-bottom: 2rem; }
+.wira h1 { margin-top: 0; }
+.isi img { max-width: 100%; height: auto; }
+.kaki { border-top: 1px solid var(--garis); color: var(--kelabu); padding-block: 1.5rem; font-size: .9rem; }

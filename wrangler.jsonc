@@ -1,0 +1,12 @@
+{
+  // Laman statik dihoskan sebagai Cloudflare Worker dengan static assets.
+  // Tiada kod pelayan: Cloudflare hanya menghidangkan fail dalam out/.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sksk",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
