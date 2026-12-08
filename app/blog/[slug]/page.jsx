@@ -29,6 +29,15 @@ export default async function Siaran({ params }) {
       </p>
       {/* HTML ini sudah ditapis oleh sanitize-html dalam lib/posts.js */}
       <div className="isi" dangerouslySetInnerHTML={{ __html: s.html }} />
+      {s.gallery.length > 0 && (
+        <div className="galeri">
+          {s.gallery.map((g) => (
+            <a key={g.src} href={g.src}>
+              <img src={g.src} alt={g.alt} loading="lazy" />
+            </a>
+          ))}
+        </div>
+      )}
       {s.image && (
         <p><a href={s.image} rel="noopener noreferrer">Lihat album gambar</a></p>
       )}

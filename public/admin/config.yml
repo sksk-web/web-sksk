@@ -17,9 +17,20 @@ publish_mode: editorial_workflow
 
 locale: en   # Decap belum ada terjemahan Bahasa Melayu; label medan di bawah dalam BM
 
-# Gambar kecil sahaja. Untuk album, gunakan pautan Google Photos dalam medan "Pautan album".
+# Gambar kecil sahaja (maksimum 5 setiap siaran). Untuk album penuh, gunakan pautan Google Photos.
 media_folder: public/images/uploads
 public_folder: /images/uploads
+
+# Gambar diproses dalam pelayar sebelum dimuat naik:
+# tukar ke WebP, lebar maksimum 1600 px, dan buang metadata (termasuk lokasi GPS).
+media_processing:
+  enabled: true
+  format:
+    enabled: true
+    default: webp
+  quality: 80
+  width: 1600
+  strip_metadata: true
 
 site_url: https://sksk.kuri-kenanga.workers.dev
 
@@ -43,5 +54,16 @@ collections:
         hint: "Pilih sekurang-kurangnya satu. Siaran akan muncul di halaman /tag/<tag>/"
         options: [pengumuman, akademik, sukan, kokurikulum, komuniti, pibg]
       - { label: Penulis atau unit, name: author, widget: string, hint: "Contoh: Unit Sukan. Jangan tulis nombor telefon atau maklumat peribadi." }
+      - label: Gambar (maksimum 5)
+        name: gallery
+        widget: list
+        required: false
+        max: 5
+        collapsed: false
+        label_singular: gambar
+        hint: "Hanya gambar yang ada kebenaran ibu bapa. Jangan letak nama atau kelas murid pada gambar. Gambar lain, kongsi melalui Pautan album."
+        fields:
+          - { label: Gambar, name: src, widget: image, choose_url: false }
+          - { label: Keterangan gambar, name: alt, widget: string, hint: "Contoh: Murid berlari di padang. Jangan tulis nama murid." }
       - { label: Pautan album (pilihan), name: image, widget: string, required: false, hint: "Pautan album Google Photos. Pastikan ada kebenaran ibu bapa untuk gambar murid." }
       - { label: Isi siaran, name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote], editor_components: [] }
