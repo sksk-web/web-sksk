@@ -21,7 +21,7 @@ Dokumen ringkasan perancangan. Baca ini sebelum membuat sebarang perubahan.
 | Log masuk admin | Akaun GitHub, dengan akses Write sahaja |
 | Aliran penerbitan | `editorial_workflow`: setiap siaran jadi Pull Request sebelum terbit |
 | Dokumen | Pautan Google Drive, kebenaran "Anyone with the link: Viewer" |
-| Gambar | Maksimum 5 gambar setiap siaran (`gallery`), ditukar ke WebP 1600 px tanpa metadata oleh Decap. Selebihnya melalui pautan album Google Photos |
+| Gambar | Maksimum 3 gambar setiap siaran (`gallery`), ditukar ke WebP 1200 px (kualiti 75) tanpa metadata oleh Decap. Selebihnya melalui pautan album Google Photos |
 | Storan gambar alternatif | Cloudflare R2, hanya jika gambar bertambah banyak |
 | Auth proxy | `worker/index.js` dalam Worker `sksk` yang sama (laluan `/api/auth`, `/api/callback`) |
 | Cara tag dipaparkan | Dijana semasa build daripada field `tags` dalam setiap siaran |
@@ -34,6 +34,8 @@ Dokumen ringkasan perancangan. Baca ini sebelum membuat sebarang perubahan.
 /blog              senarai siaran
 /blog/[slug]       paparan satu siaran
 /tag/[slug]        siaran mengikut tag
+/[unit]            pengurusan, kurikulum, hem, kokurikulum, pibg (lib/unit.js)
+/[unit]/[sub]      subhalaman unit (content/halaman/<unit>-<slug>.md)
 /admin             panel Decap CMS
 ```
 
@@ -56,7 +58,8 @@ date: datetime       # tarikh terbit
 tags: [string]       # contoh: sukan, akademik, pengumuman
 author: string       # nama penulis
 image: string        # pilihan, pautan album Google Photos
-gallery:             # pilihan, maksimum 5
+video: string        # pilihan, pautan YouTube (dimainkan dari youtube-nocookie.com)
+gallery:             # pilihan, maksimum 3
   - src: string      #   /images/uploads/....webp
     alt: string      #   keterangan, tanpa nama murid
 ```
@@ -69,7 +72,7 @@ Badan siaran ditulis dalam Markdown.
 2. **Gambar murid** hanya boleh dikongsi dengan kebenaran ibu bapa atau penjaga (PDPA 2010). Elakkan nama, kelas, atau lokasi tepat bersama wajah murid.
 3. **Tiada pangkalan data dan tiada log masuk sendiri.** Keselamatan bergantung pada GitHub dan Cloudflare.
 4. **Jangan commit fail rahsia.** `.env`, token, dan OAuth secret mesti ada dalam `.gitignore` dan disimpan sebagai secret Cloudflare.
-5. **Gambar besar tidak dibenarkan dalam repositori.** Kecilkan kepada lebar maksimum 1600 px dan format WebP sebelum muat naik.
+5. **Gambar besar tidak dibenarkan dalam repositori.** Kecilkan kepada lebar maksimum 1200 px dan format WebP sebelum muat naik.
 6. **Setiap siaran disemak** melalui Pull Request, dan tiada perubahan terus ke `main`.
 7. **Bahasa kandungan:** Bahasa Melayu yang betul (bukan bahasa Indonesia).
 

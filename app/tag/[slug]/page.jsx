@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { semuaTag, siaranMengikutTag } from "@/lib/posts";
 import KadSiaran from "../../KadSiaran";
 
@@ -19,10 +20,17 @@ export async function generateMetadata({ params }) {
 export default async function HalamanTag({ params }) {
   const { slug } = await params;
   const siaran = siaranMengikutTag(slug);
+  const nama = cariTag(slug)?.nama ?? slug;
   return (
     <>
-      <h1>Kategori: {cariTag(slug)?.nama ?? slug}</h1>
-      {siaran.map((s) => <KadSiaran key={s.slug} siaran={s} />)}
+      <section className="siaran-kepala">
+        <p className="label"><Link href="/tag/">Kategori</Link></p>
+        <h1 className="huruf-awal">{nama}</h1>
+        <p className="meta">{siaran.length} siaran</p>
+      </section>
+      <div className="senarai">
+        {siaran.map((s) => <KadSiaran key={s.slug} siaran={s} />)}
+      </div>
     </>
   );
 }

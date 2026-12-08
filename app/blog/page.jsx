@@ -7,9 +7,14 @@ export default function SenaraiBlog() {
   const siaran = semuaSiaran();
   return (
     <>
-      <h1>Berita dan Pengumuman</h1>
+      <section className="siaran-kepala">
+        <p className="label">Berita</p>
+        <h1>Berita dan pengumuman</h1>
+      </section>
       {siaran.length === 0 && <p>Belum ada siaran.</p>}
-      {siaran.map((s) => <KadSiaran key={s.slug} siaran={s} />)}
+      <div className="senarai">
+        {siaran.map((s) => <KadSiaran key={s.slug} siaran={s} />)}
+      </div>
     </>
   );
 }
