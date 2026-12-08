@@ -22,3 +22,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# Fail Decap CMS disalin semasa build (scripts/salin-decap.mjs)
+public/admin/*.js

@@ -1,0 +1,47 @@
+# Konfigurasi panel admin Decap CMS
+backend:
+  name: github
+  repo: sksk-web/web-sksk
+  branch: main
+  base_url: https://sksk.kuri-kenanga.workers.dev   # tukar apabila domain sekolah aktif
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "Siaran baharu: {{slug}}"
+    update: "Kemas kini siaran: {{slug}}"
+    delete: "Padam siaran: {{slug}}"
+    uploadMedia: "Muat naik gambar: {{path}}"
+    deleteMedia: "Padam gambar: {{path}}"
+
+# Setiap siaran menjadi Pull Request dahulu (Draf -> Semakan -> Sedia), kemudian diterbitkan
+publish_mode: editorial_workflow
+
+locale: en   # Decap belum ada terjemahan Bahasa Melayu; label medan di bawah dalam BM
+
+# Gambar kecil sahaja. Untuk album, gunakan pautan Google Photos dalam medan "Pautan album".
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+site_url: https://sksk.kuri-kenanga.workers.dev
+
+collections:
+  - name: posts
+    label: Siaran
+    label_singular: Siaran
+    folder: content/posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: ["date", "title"]
+    summary: "{{title}} ({{year}}-{{month}}-{{day}})"
+    fields:
+      - { label: Tajuk, name: title, widget: string }
+      - { label: Tarikh terbit, name: date, widget: datetime, date_format: "DD/MM/YYYY", time_format: "HH:mm", format: "YYYY-MM-DDTHH:mm:ssZ" }
+      - label: Tag
+        name: tags
+        widget: select
+        multiple: true
+        min: 1
+        hint: "Pilih sekurang-kurangnya satu. Siaran akan muncul di halaman /tag/<tag>/"
+        options: [pengumuman, akademik, sukan, kokurikulum, komuniti, pibg]
+      - { label: Penulis atau unit, name: author, widget: string, hint: "Contoh: Unit Sukan. Jangan tulis nombor telefon atau maklumat peribadi." }
+      - { label: Pautan album (pilihan), name: image, widget: string, required: false, hint: "Pautan album Google Photos. Pastikan ada kebenaran ibu bapa untuk gambar murid." }
+      - { label: Isi siaran, name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote], editor_components: [] }

@@ -16,14 +16,14 @@ Dokumen ringkasan perancangan. Baca ini sebelum membuat sebarang perubahan.
 |---|---|
 | Jenis website | Laman statik (tiada pangkalan data, tiada pelayan aplikasi) |
 | Rangka kerja | Next.js dengan `output: "export"` |
-| Hosting | Cloudflare Pages (akaun percuma; web kurikulum sedia ada sudah di Cloudflare) |
+| Hosting | Cloudflare Workers dengan static assets, Worker `sksk` (akaun percuma) |
 | Panel admin | Decap CMS di `/admin`, menulis ke GitHub |
 | Log masuk admin | Akaun GitHub, dengan akses Write sahaja |
 | Aliran penerbitan | `editorial_workflow`: setiap siaran jadi Pull Request sebelum terbit |
 | Dokumen | Pautan Google Drive, kebenaran "Anyone with the link: Viewer" |
 | Gambar | Album Google Photos (pautan atau QR code). Tiada gambar disimpan dalam repositori |
 | Storan gambar alternatif | Cloudflare R2, hanya jika gambar bertambah banyak |
-| Auth proxy | Cloudflare Worker kecil untuk OAuth GitHub |
+| Auth proxy | `worker/index.js` dalam Worker `sksk` yang sama (laluan `/api/auth`, `/api/callback`) |
 | Cara tag dipaparkan | Dijana semasa build daripada field `tags` dalam setiap siaran |
 
 ## Struktur halaman (cadangan)

@@ -1,12 +1,15 @@
 {
-  // Laman statik dihoskan sebagai Cloudflare Worker dengan static assets.
-  // Tiada kod pelayan: Cloudflare hanya menghidangkan fail dalam out/.
+  // Laman statik + Worker kecil untuk log masuk admin (OAuth GitHub).
+  // Fail statik dalam out/ dihidangkan terus; hanya /api/* melalui worker/index.js.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sksk",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
   }
 }

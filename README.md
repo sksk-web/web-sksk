@@ -47,3 +47,11 @@ Halaman `/tag/<nama-tag>/` dijana secara automatik semasa build.
 - Non-production branch deploy command: `npx wrangler versions upload`
 - Tetapan laman dalam `wrangler.jsonc` (folder `out/`, halaman 404, header daripada `public/_headers`)
 - Versi Node: 22 (fail `.node-version`)
+
+## Panel admin (`/admin`)
+
+- Decap CMS disalin daripada `node_modules` ke `public/admin/` semasa build (`scripts/salin-decap.mjs`), jadi tiada skrip daripada CDN.
+- Log masuk melalui GitHub OAuth: `worker/index.js` mengendalikan `/api/auth` dan `/api/callback`.
+- Rahsia Cloudflare yang diperlukan pada Worker `sksk`: `GITHUB_CLIENT_ID` dan `GITHUB_CLIENT_SECRET`.
+- Untuk ujian di komputer: cipta `.dev.vars` (sudah dalam `.gitignore`), kemudian `npm run build && npx wrangler dev`.
+- Apabila domain sekolah aktif, tukar `base_url` dan `site_url` dalam `public/admin/config.yml`, dan kemas kini *callback URL* dalam GitHub OAuth App.
