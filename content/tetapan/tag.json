@@ -1,0 +1,21 @@
+{
+  "tag": [
+    { "nama": "Pengumuman", "bahagian": "umum" },
+    { "nama": "Komuniti", "bahagian": "umum" },
+    { "nama": "Pengurusan", "bahagian": "pengurusan" },
+    { "nama": "Kurikulum", "bahagian": "kurikulum" },
+    { "nama": "Pertandingan", "bahagian": "kurikulum" },
+    { "nama": "Panitia Bahasa Melayu", "bahagian": "kurikulum" },
+    { "nama": "Panitia Bahasa Inggeris", "bahagian": "kurikulum" },
+    { "nama": "Panitia Matematik", "bahagian": "kurikulum" },
+    { "nama": "Panitia Sains", "bahagian": "kurikulum" },
+    { "nama": "HEM", "bahagian": "hem" },
+    { "nama": "Disiplin", "bahagian": "hem" },
+    { "nama": "Kebajikan Murid", "bahagian": "hem" },
+    { "nama": "Kokurikulum", "bahagian": "kokurikulum" },
+    { "nama": "Sukan", "bahagian": "kokurikulum" },
+    { "nama": "Kelab dan Persatuan", "bahagian": "kokurikulum" },
+    { "nama": "Badan Beruniform", "bahagian": "kokurikulum" },
+    { "nama": "PIBG", "bahagian": "pibg" }
+  ]
+}

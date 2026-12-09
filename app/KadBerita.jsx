@@ -1,9 +1,6 @@
 import Link from "next/link";
 import { formatTarikh } from "@/lib/posts";
-import { UNIT } from "@/lib/unit";
-
-// "pibg" -> "PIBG", "hem" -> "HEM"; tag lain dipapar seperti biasa
-const namaTag = (t) => UNIT.find((u) => u.tag === t)?.nama ?? t;
+import { namaTag } from "@/lib/tag";
 
 // Kad berita untuk laman utama: gambar pertama (jika ada), tarikh, tajuk, ringkasan
 export default function KadBerita({ siaran, utama = false }) {

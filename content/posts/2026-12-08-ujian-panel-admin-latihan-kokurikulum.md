@@ -2,7 +2,7 @@
 title: "Ujian Panel Admin: Latihan Kokurikulum"
 date: 2026-12-08T18:22:00+08:00
 tags:
-  - kokurikulum
+  - Kokurikulum
 author: Unit Kokurikulum
 gallery:
   - src: /images/uploads/img_9680.webp

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { UNIT, maklumatUnit, subhalamanUnit, beritaUnit } from "@/lib/unit";
+import { tagBahagian } from "@/lib/tag";
 import KadSiaran from "../KadSiaran";
 
 export const dynamicParams = false;
@@ -20,6 +21,7 @@ export default async function HalamanUnit({ params }) {
   if (!u) notFound();
   const sub = subhalamanUnit(unit);
   const berita = beritaUnit(unit);
+  const tags = tagBahagian(unit).filter((t) => t.slug !== u.tag);
   return (
     <>
       <section className="siaran-kepala sempit">
@@ -47,6 +49,13 @@ export default async function HalamanUnit({ params }) {
 
       <section className="seksyen" aria-labelledby="tajuk-berita-unit">
         <h2 className="label" id="tajuk-berita-unit">Berita {u.nama}</h2>
+        {tags.length > 0 && (
+          <ul className="tag" aria-label={`Tag ${u.nama}`}>
+            {tags.map((t) => (
+              <li key={t.slug}><Link href={`/tag/${t.slug}/`}>{t.nama}</Link></li>
+            ))}
+          </ul>
+        )}
         {berita.length === 0 ? (
           <p className="meta">Belum ada berita untuk {u.nama}.</p>
         ) : (
