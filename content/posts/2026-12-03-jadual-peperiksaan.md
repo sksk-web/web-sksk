@@ -1,7 +1,7 @@
 ---
 title: "Makluman Jadual Pentaksiran Akhir Tahun"
 date: 2026-12-03T09:00:00+08:00
-tags: [kurikulum, pengumuman]
+tags: [Kurikulum, Pengumuman]
 author: "Unit Kurikulum"
 ---
 **DATA OLOK-OLOK UNTUK UJIAN.**

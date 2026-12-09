@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { formatTarikh, slugify } from "@/lib/posts";
+import { namaTag } from "@/lib/tag";
 
 // Satu baris dalam senarai siaran: tarikh di kiri, tajuk dan ringkasan di kanan
 export default function KadSiaran({ siaran, tahap = 2 }) {
@@ -24,7 +25,7 @@ export function SenaraiTag({ tags }) {
     <ul className="tag">
       {tags.map((t) => (
         <li key={t}>
-          <Link href={`/tag/${slugify(t)}/`}>{t}</Link>
+          <Link href={`/tag/${slugify(t)}/`}>{namaTag(t)}</Link>
         </li>
       ))}
     </ul>

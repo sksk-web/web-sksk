@@ -1,7 +1,7 @@
 ---
 title: "Hari Sukan Tahunan 2027"
 date: 2026-12-01T08:00:00+08:00
-tags: [sukan, pengumuman]
+tags: [Sukan, Pengumuman]
 author: "Unit Sukan"
 video: "https://youtu.be/jNQXAC9IVRw"
 ---
